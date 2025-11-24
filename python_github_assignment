@@ -1,0 +1,43 @@
+"""
+Free Throw Tracker
+This program asks the user how many free throws they made today,
+then estimates how many they would make in a week if they keep
+the same pace. Includes basic error handling for invalid input.
+"""
+
+def main():
+    # --- Welcome message (Task 1) ---
+    print("Welcome to the Free Throw Tracker!")
+
+    # --- Ask the user for input (Task 2) ---
+    shots_input = input("How many free throws did you make today? ")
+
+    # --- Convert input & handle errors (Tasks 3 & 5) ---
+    try:
+        # Try converting to a float
+        shots = float(shots_input)
+
+        # Prevent negative numbers
+        if shots < 0:
+            print("Please enter a number that is zero or greater.")
+            return
+
+    except ValueError:
+        print("Please enter a valid number (for example, 10 or 15.5).")
+        return
+
+    # --- Perform a calculation (Task 3) ---
+    weekly_shots = shots * 7
+
+    # --- Display clear result (Task 4) ---
+    print(f"If you keep this pace, you will make about {weekly_shots:.1f} free throws this week.")
+
+    # Friendly feedback
+    if weekly_shots >= 100:
+        print("Nice job — you're putting in serious practice!")
+    else:
+        print("Keep working — consistency will improve your shooting!")
+
+# --- Program entry point (Task 6) ---
+if __name__ == "__main__":
+    main()
